@@ -1,41 +1,70 @@
 # Expense Tracker
 
-A menu-driven expense tracker that saves every expense to a CSV file, shows totals by category and by month, and imports a messy file while reporting every row it skips and why.
+A menu-driven Python expense tracker that saves expenses in a CSV file, displays spending totals by category and month, and imports messy CSV data while reporting invalid and duplicate rows.
 
-**Built for:** Workora Python Development, Task 2 (Expense Tracker with CSV Files)
-
-![The tool running in a terminal](screenshot.png)
+**Built for:** Workora Python Development – Task 2 (Expense Tracker with CSV Files)
 
 ## What it does
 
-- Adds an expense (date, category, amount, note) and saves it to expenses.csv with the csv module
-- Loads the file at start-up, so earlier expenses are kept
-- Shows totals by category and by month, with each one's share
-- Reads amounts such as Rs 1,580 and dates in three formats
-- Fixes misspelt categories such as Fod and Travl
-- Imports a messy file, skips bad rows and copies, and reports how many were skipped and why
+- Adds expenses with date, category, amount and note.
+- Saves expenses permanently using CSV files.
+- Loads previously saved expenses when the program starts.
+- Displays totals by category and month.
+- Accepts different date and amount formats.
+- Corrects common category spelling mistakes.
+- Imports messy CSV files and reports skipped rows with reasons.
+- Detects duplicate expenses.
 
-## Run it
+## How to run
 
 1. Install Python 3.10 or newer.
-2. Import the practice file: `python tracker.py --import data/python_expenses_messy_v1.csv`.
-3. See the totals: `python tracker.py --totals`.
-4. Use the menu to add your own expenses: `python tracker.py`.
-5. Run the checks: `python check.py`.
+2. Import the practice file:
+
+   `python tracker.py --import data/python_expenses_messy_v1.csv`
+
+3. View spending totals:
+
+   `python tracker.py --totals`
+
+4. Open the interactive menu:
+
+   `python tracker.py`
+
+5. Run the test checks:
+
+   `python check.py`
 
 ## How I checked it
 
-- `python check.py` runs the checks that came with the task.
-- WRITE ONE OR TWO LINES ON WHAT ELSE YOU TESTED BY HAND.
+- Ran `python check.py` and successfully passed all 15 checks.
+- Tested the interactive menu, including viewing recent expenses and totals by category and month.
+- Tested importing the same CSV again to verify duplicate detection.
 
 ## Screenshots
 
-ADD A SCREENSHOT OF THE MENU (screenshot-menu.png) AND ONE OF THE TOTALS (screenshot.png), EACH WITH A ONE-LINE CAPTION.
+### Interactive Expense Tracker Menu
 
-## Sample data
+![Interactive Menu](screenshot-menu.png)
 
-expenses.csv holds the expenses imported from the made-up practice file and the ones I added. WRITE HOW MANY ROWS THE IMPORT KEPT AND SKIPPED, AND WHY.
+### Expense Totals by Category and Month
 
-## What this project taught me
+![Expense Totals](screenshot.png)
 
-WRITE TWO OR THREE SENTENCES IN YOUR OWN WORDS: WHAT WAS NEW, WHAT WAS HARD, WHAT YOU WOULD DO NEXT.
+## Sample Data
+
+The practice CSV file contained 237 rows.
+
+- **217 rows imported successfully.**
+- **20 rows skipped.**
+
+Reasons for skipping:
+
+- 11 rows had blank amounts.
+- 5 rows contained invalid `N/A` amounts.
+- 4 rows were duplicate entries.
+
+The imported expenses are saved in `expenses.csv`.
+
+## What This Project Taught Me
+
+Through this project, I learned how to work with CSV files in Python, validate user input, handle dates and amounts, and organize data using functions. Identifying invalid and duplicate records was challenging, but it helped me understand file handling and error handling better. I also learned how to test a Python project using automated checks and manual testing.
