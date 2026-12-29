@@ -49,7 +49,6 @@ A menu-driven Python expense tracker that saves expenses in a CSV file, displays
 ### Expense Totals by Category and Month
 
 ![Expense Totals](screenshot.png)
-
 ## Sample Data
 
 The practice CSV file contained 237 rows.
